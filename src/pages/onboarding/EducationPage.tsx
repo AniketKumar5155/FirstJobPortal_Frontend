@@ -133,7 +133,7 @@ export const EducationPage: React.FC = () => {
           <label className="block text-sm font-semibold text-slate-700">
             Grading System / Score Type <span className="text-rose-500">*</span>
           </label>
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-3">
             {SCORE_TYPES.map((type) => (
               <button
                 key={type}

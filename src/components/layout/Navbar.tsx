@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Briefcase, User, LogOut, ArrowRight } from 'lucide-react';
+import { Briefcase, User, LogOut, ArrowRight, Menu, X } from 'lucide-react';
 import { ROUTES } from '../../routes/routes.config';
 import { useStore } from '../../store/useStore';
 import { Button } from '../common/Button';
@@ -12,12 +12,14 @@ export const Navbar: React.FC = () => {
   const navigate = useNavigate();
   const { isAuthenticated, fullName, profileName, email, userRole, resetOnboarding } = useStore();
   const [signOutError, setSignOutError] = useState('');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleSignOut = async () => {
     setSignOutError('');
     try {
       await authService.logout();
       resetOnboarding();
+      setMobileMenuOpen(false);
       navigate(ROUTES.HOME);
     } catch (error) {
       setSignOutError(getErrorMessage(error));
@@ -26,20 +28,21 @@ export const Navbar: React.FC = () => {
 
   const displayName = profileName || fullName || email.split('@')[0] || 'My Account';
   const dashboardRoute = userRole ? ROLE_HOME_ROUTES[userRole] : ROUTES.LOGIN;
+  const closeMobileMenu = () => setMobileMenuOpen(false);
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
         {/* Brand Logo */}
-        <Link to={ROUTES.HOME} className="flex items-center gap-3 group">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-700 via-brand-600 to-brand-500 flex items-center justify-center text-white shadow-md shadow-brand-500/20 group-hover:scale-105 transition-transform">
+        <Link to={ROUTES.HOME} onClick={closeMobileMenu} className="flex shrink-0 items-center gap-2.5 sm:gap-3 group">
+          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-brand-700 via-brand-600 to-brand-500 flex items-center justify-center text-white shadow-md shadow-brand-500/20 group-hover:scale-105 transition-transform">
             <Briefcase className="w-5 h-5" />
           </div>
           <div>
-            <span className="text-2xl font-black tracking-tight text-slate-900 group-hover:text-brand-600 transition-colors">
+            <span className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 group-hover:text-brand-600 transition-colors">
               First <span className="text-brand-600">Job</span>
             </span>
-            <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 -mt-1">
+            <span className="hidden text-[10px] font-bold uppercase tracking-wider text-slate-400 -mt-1 lg:block">
               Careers & Talent
             </span>
           </div>
@@ -59,7 +62,7 @@ export const Navbar: React.FC = () => {
         </nav>
 
         {/* Action Buttons */}
-        <div className="flex items-center gap-3">
+        <div className="hidden md:flex items-center gap-3">
           {isAuthenticated ? (
             <div className="flex items-center gap-3">
               <Link
@@ -101,7 +104,64 @@ export const Navbar: React.FC = () => {
             </div>
           )}
         </div>
+
+        <button
+          type="button"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-xl text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 md:hidden"
+          aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={mobileMenuOpen}
+          aria-controls="mobile-navigation"
+          onClick={() => setMobileMenuOpen((open) => !open)}
+        >
+          {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
       </div>
+
+      {mobileMenuOpen && (
+        <div id="mobile-navigation" className="border-t border-slate-200 bg-white px-4 py-4 md:hidden">
+          <nav className="flex flex-col gap-1 text-sm font-semibold text-slate-700">
+            <Link to={ROUTES.PUBLIC_JOBS} onClick={closeMobileMenu} className="rounded-lg px-3 py-2.5 hover:bg-slate-50">
+              Jobs
+            </Link>
+            <Link to={`${ROUTES.HOME}#companies`} onClick={closeMobileMenu} className="rounded-lg px-3 py-2.5 hover:bg-slate-50">
+              Companies
+            </Link>
+            <Link to={`${ROUTES.SIGNUP}?role=employer`} onClick={closeMobileMenu} className="rounded-lg px-3 py-2.5 hover:bg-slate-50">
+              For employers
+            </Link>
+          </nav>
+          <div className="mt-3 grid grid-cols-2 gap-2 border-t border-slate-100 pt-3">
+            {isAuthenticated ? (
+              <>
+                <Link to={dashboardRoute} onClick={closeMobileMenu} className="inline-flex min-h-11 min-w-0 items-center justify-center truncate rounded-xl bg-slate-100 px-3 text-sm font-semibold text-slate-800 hover:bg-slate-200">
+                  {displayName}
+                </Link>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={handleSignOut}
+                  leftIcon={<LogOut className="h-4 w-4" />}
+                >
+                  Sign out
+                </Button>
+              </>
+            ) : (
+              <>
+                <Link to={ROUTES.LOGIN} onClick={closeMobileMenu}>
+                  <Button variant="ghost" fullWidth leftIcon={<User className="h-4 w-4" />}>
+                    Login
+                  </Button>
+                </Link>
+                <Link to={ROUTES.SIGNUP} onClick={closeMobileMenu}>
+                  <Button variant="primary" fullWidth rightIcon={<ArrowRight className="h-4 w-4" />}>
+                    Register
+                  </Button>
+                </Link>
+              </>
+            )}
+          </div>
+        </div>
+      )}
       {signOutError && <p role="alert" className="border-t border-rose-200 bg-rose-50 px-4 py-2 text-center text-xs text-rose-700">{signOutError}</p>}
     </header>
   );

@@ -7,9 +7,9 @@ export const Footer: React.FC = () => {
   return (
     <footer className="bg-slate-900 text-slate-400 text-sm border-t border-slate-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-10">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 sm:gap-x-8 lg:grid-cols-4 xl:grid-cols-5">
           {/* Brand info */}
-          <div className="md:col-span-2 space-y-4">
+          <div className="col-span-2 space-y-4 sm:col-span-3 lg:col-span-4 xl:col-span-2">
             <Link to={ROUTES.HOME} className="flex items-center gap-3">
               <div className="w-9 h-9 rounded-xl bg-brand-500 flex items-center justify-center text-white">
                 <Briefcase className="w-5 h-5" />

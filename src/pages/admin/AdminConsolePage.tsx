@@ -120,8 +120,8 @@ export const AdminConsolePage: React.FC = () => {
         ))}
       </div>
       {tab !== 'activity' && (
-        <form className="mb-5 flex flex-wrap gap-2 rounded-2xl border border-slate-200 bg-white p-4" onSubmit={(event) => { event.preventDefault(); setUserPage(1); setJobPage(1); setReload((count) => count + 1); }}>
-          <input className="min-w-52 flex-1 rounded-xl border border-slate-200 px-3 py-2.5 text-sm" placeholder={`Search ${tab}…`} value={search} onChange={(event) => setSearch(event.target.value)} />
+        <form className="mb-5 flex flex-col gap-2 rounded-2xl border border-slate-200 bg-white p-4 sm:flex-row sm:flex-wrap" onSubmit={(event) => { event.preventDefault(); setUserPage(1); setJobPage(1); setReload((count) => count + 1); }}>
+          <input className="min-w-0 flex-1 rounded-xl border border-slate-200 px-3 py-2.5 text-sm sm:min-w-52" placeholder={`Search ${tab}…`} value={search} onChange={(event) => setSearch(event.target.value)} />
           {tab === 'users' && <>
             <select className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm" value={roleFilter} onChange={(event) => setRoleFilter(event.target.value)}>
               <option value="">All roles</option>{USER_ROLES.filter((role) => isSuperadmin || role !== 'superadmin').map((role) => <option key={role} value={role}>{role}</option>)}
@@ -196,7 +196,7 @@ const UsersTable: React.FC<{
     {users.length === 0 ? <EmptyPanel title="No accounts found" /> : users.map((user) => {
       const canChange = user.id !== Number(actorId) && user.role !== 'superadmin' && (user.role !== 'admin' || isSuperadmin);
       return <div key={user.id} className="grid gap-2 border-b border-slate-100 px-5 py-4 last:border-0 lg:grid-cols-[minmax(0,1.3fr)_110px_minmax(0,1fr)_120px_140px] lg:items-center lg:gap-3">
-        <div><p className="text-sm font-bold text-slate-900">{user.fullName || 'Name not provided'}</p><p className="mt-1 text-xs text-slate-500">{user.email}</p></div>
+        <div className="min-w-0"><p className="text-sm font-bold text-slate-900">{user.fullName || 'Name not provided'}</p><p className="mt-1 break-all text-xs text-slate-500 sm:break-normal">{user.email}</p></div>
         <span className="text-xs font-semibold capitalize text-slate-600">{user.role}</span>
         <span className="text-xs text-slate-600">{user.companyName || '—'}</span>
         <span className={`text-xs font-semibold ${user.isVerified ? 'text-emerald-700' : 'text-amber-700'}`}>{user.isVerified ? 'Verified' : 'Unverified'}</span>
@@ -215,7 +215,7 @@ const PaginationControls: React.FC<{
   const totalPages = Math.ceil(total / pageSize);
   if (totalPages <= 1) return null;
   return (
-    <div className="mt-4 flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3">
+    <div className="mt-4 flex flex-col gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
       <p className="text-sm text-slate-500">Page {page} of {totalPages} · {total} accounts/listings</p>
       <div className="flex gap-2">
         <Button size="sm" variant="outline" disabled={page <= 1} onClick={() => onChange(page - 1)}>Previous</Button>

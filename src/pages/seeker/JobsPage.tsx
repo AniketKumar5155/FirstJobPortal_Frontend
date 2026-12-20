@@ -133,7 +133,7 @@ export const JobsPage: React.FC<{ publicMode?: boolean }> = ({ publicMode = fals
             ))}
           </div>
           {results.pagination.totalPages > 1 && (
-            <div className="mt-6 flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3">
+            <div className="mt-6 flex flex-col gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-sm text-slate-500">Page {results.pagination.page} of {results.pagination.totalPages}</p>
               <div className="flex gap-2">
                 <Button size="sm" variant="outline" disabled={query.page <= 1} onClick={() => setQuery((current) => ({ ...current, page: current.page - 1 }))}>Previous</Button>
