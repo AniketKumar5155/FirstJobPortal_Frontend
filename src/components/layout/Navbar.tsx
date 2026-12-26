@@ -38,8 +38,8 @@ export const Navbar: React.FC = () => {
           <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-slate-950 via-brand-700 to-accent-600 flex items-center justify-center text-white shadow-md shadow-brand-500/20 group-hover:scale-105 transition-transform">
             <Briefcase className="w-5 h-5" />
           </div>
-          <div>
-            <span className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 group-hover:text-brand-600 transition-colors">
+          <div className="min-w-0">
+            <span className="whitespace-nowrap text-base font-black tracking-tight text-slate-900 transition-colors group-hover:text-brand-600 sm:text-2xl">
               First <span className="text-brand-600">Job</span> <span className="text-accent-600">Portal</span>
             </span>
             <span className="hidden text-[10px] font-bold uppercase tracking-wider text-slate-400 -mt-1 lg:block">
@@ -49,7 +49,7 @@ export const Navbar: React.FC = () => {
         </Link>
 
         {/* Navigation Links */}
-        <nav className="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
+        <nav className="hidden items-center gap-8 text-sm font-semibold text-slate-600 lg:flex">
           <Link to={ROUTES.PUBLIC_JOBS} className="hover:text-brand-600 transition-colors">
             Jobs
           </Link>
@@ -62,7 +62,7 @@ export const Navbar: React.FC = () => {
         </nav>
 
         {/* Action Buttons */}
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden items-center gap-3 lg:flex">
           {isAuthenticated ? (
             <div className="flex items-center gap-3">
               <Link
@@ -107,7 +107,7 @@ export const Navbar: React.FC = () => {
 
         <button
           type="button"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-xl text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 md:hidden"
+          className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 lg:hidden"
           aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={mobileMenuOpen}
           aria-controls="mobile-navigation"
@@ -118,7 +118,7 @@ export const Navbar: React.FC = () => {
       </div>
 
       {mobileMenuOpen && (
-        <div id="mobile-navigation" className="border-t border-slate-200 bg-white px-4 py-4 md:hidden">
+        <div id="mobile-navigation" className="border-t border-slate-200 bg-white px-4 py-4 lg:hidden">
           <nav className="flex flex-col gap-1 text-sm font-semibold text-slate-700">
             <Link to={ROUTES.PUBLIC_JOBS} onClick={closeMobileMenu} className="rounded-lg px-3 py-2.5 hover:bg-slate-50">
               Jobs

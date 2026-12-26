@@ -75,7 +75,7 @@ export const JobsPage: React.FC<{ publicMode?: boolean }> = ({ publicMode = fals
         title="Find a job that fits"
         description="Browse approved openings from employers on First Job Portal."
       />
-      <form className="mb-6 grid gap-3 rounded-2xl border border-slate-200 bg-white p-4 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_180px_150px_auto]" onSubmit={(event) => {
+      <form className="mb-6 grid min-w-0 grid-cols-1 gap-3 rounded-2xl border border-slate-200 bg-white p-4 sm:grid-cols-2 xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_180px_150px_auto]" onSubmit={(event) => {
         event.preventDefault();
         setQuery({ search, location, employmentType, workMode, page: 1 });
       }}>
@@ -101,9 +101,9 @@ export const JobsPage: React.FC<{ publicMode?: boolean }> = ({ publicMode = fals
       ) : (
         <>
           <p className="mb-3 text-sm text-slate-500">{results.pagination.total} open {results.pagination.total === 1 ? 'role' : 'roles'}</p>
-          <div className="grid gap-4 xl:grid-cols-2">
+          <div className="grid min-w-0 gap-4 xl:grid-cols-2">
             {results.items.map((job) => (
-              <article key={job.id} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-brand-200 hover:shadow-md">
+              <article key={job.id} className="min-w-0 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-brand-200 hover:shadow-md">
                 <div className="flex items-start justify-between gap-4">
                   <div className="min-w-0">
                     <h2 className="text-lg font-bold text-slate-950">{job.title}</h2>
@@ -118,7 +118,7 @@ export const JobsPage: React.FC<{ publicMode?: boolean }> = ({ publicMode = fals
                   <span className="rounded-full bg-slate-100 px-3 py-1.5 text-slate-700">{job.experienceMin}–{job.experienceMax ?? 'Any'} years</span>
                   {(job.salaryMin || job.salaryMax) && <span className="rounded-full bg-slate-100 px-3 py-1.5 text-slate-700">{job.salaryMin ? formatCurrency(job.salaryMin) : 'Salary'} – {job.salaryMax ? formatCurrency(job.salaryMax) : 'Open'}</span>}
                 </div>
-                <p className="mt-4 line-clamp-3 whitespace-pre-line text-sm leading-6 text-slate-600">{job.description}</p>
+                <p className="mt-4 line-clamp-3 whitespace-pre-line text-sm leading-6 text-slate-600 [overflow-wrap:anywhere]">{job.description}</p>
                 <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4">
                   <p className="text-xs text-slate-400">{job.publishedAt ? `Posted ${new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium' }).format(new Date(job.publishedAt))}` : 'Recently posted'}</p>
                   {publicMode ? (
@@ -146,7 +146,11 @@ export const JobsPage: React.FC<{ publicMode?: boolean }> = ({ publicMode = fals
     </>
   );
 
-  return publicMode ? <MainLayout>{content}</MainLayout> : <PortalLayout role="seeker">{content}</PortalLayout>;
+  return publicMode ? (
+    <MainLayout>
+      <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">{content}</div>
+    </MainLayout>
+  ) : <PortalLayout role="seeker">{content}</PortalLayout>;
 };
 
 export default JobsPage;

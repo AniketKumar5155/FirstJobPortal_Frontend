@@ -14,7 +14,7 @@ export const Footer: React.FC = () => {
               <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-slate-950 via-brand-700 to-accent-600 flex items-center justify-center text-white">
                 <Briefcase className="w-5 h-5" />
               </div>
-              <span className="text-2xl font-black text-white">
+              <span className="text-xl font-black text-white sm:text-2xl">
                 First <span className="text-brand-500">Job</span> <span className="text-accent-500">Portal</span>
               </span>
             </Link>

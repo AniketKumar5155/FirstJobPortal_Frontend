@@ -12,6 +12,8 @@ import {
   Shield,
   Users,
   Sparkles,
+  Menu,
+  X,
 } from 'lucide-react';
 import { Button } from '../common/Button';
 import { useStore } from '../../store/useStore';
@@ -71,8 +73,31 @@ export const PortalLayout: React.FC<{
   const location = useLocation();
   const { email, profileName, resetOnboarding } = useStore();
   const [signOutError, setSignOutError] = useState('');
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const displayName = profileName || email.split('@')[0] || 'Account';
   const links = linksForRole(role);
+  const navigationLinks = () => (
+    <nav className="flex flex-col gap-1" aria-label={`${roleTitles[role]} navigation`}>
+      {links.map((link) => {
+        const [linkPath, linkQuery] = link.to.split('?');
+        const active = location.pathname === linkPath && location.search === (linkQuery ? `?${linkQuery}` : '');
+        return (
+          <Link
+            key={link.label}
+            to={link.to}
+            onClick={() => setMobileNavOpen(false)}
+            aria-current={active ? 'page' : undefined}
+            className={`flex min-h-11 items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors ${
+              active ? 'bg-brand-50 text-brand-700' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+            }`}
+          >
+            {React.cloneElement(link.icon as React.ReactElement<{ className?: string }>, { className: 'h-4 w-4 shrink-0' })}
+            {link.label}
+          </Link>
+        );
+      })}
+    </nav>
+  );
 
   const signOut = async () => {
     setSignOutError('');
@@ -97,40 +122,36 @@ export const PortalLayout: React.FC<{
             </div>
           </div>
           <div className="flex items-center gap-3">
-            <div className="hidden text-right sm:block">
+            <div className="hidden text-right xl:block">
               <p className="max-w-48 truncate text-sm font-bold text-slate-800">{displayName}</p>
               <p className="max-w-48 truncate text-xs text-slate-500">{email}</p>
             </div>
             <Button size="sm" variant="ghost" leftIcon={<LogOut className="h-4 w-4" />} onClick={signOut}>
               <span className="hidden sm:inline">Sign out</span>
             </Button>
+            <button
+              type="button"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 lg:hidden"
+              aria-label={mobileNavOpen ? 'Close workspace menu' : 'Open workspace menu'}
+              aria-expanded={mobileNavOpen}
+              aria-controls="workspace-mobile-navigation"
+              onClick={() => setMobileNavOpen((open) => !open)}
+            >
+              {mobileNavOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
           </div>
         </div>
       </header>
       {signOutError && <p role="alert" className="border-b border-rose-200 bg-rose-50 px-4 py-2 text-center text-sm text-rose-700">{signOutError}</p>}
+      {mobileNavOpen && (
+        <div id="workspace-mobile-navigation" className="border-b border-slate-200 bg-white px-4 py-3 lg:hidden">
+          {navigationLinks()}
+        </div>
+      )}
       <div className="mx-auto grid max-w-[1600px] lg:grid-cols-[240px_minmax(0,1fr)]">
-        <aside className="border-b border-slate-200 bg-white px-3 py-3 lg:min-h-[calc(100vh-4rem)] lg:border-b-0 lg:border-r lg:px-4 lg:py-7">
-          <p className="hidden px-3 pb-3 text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400 lg:block">Workspace</p>
-          <nav className="flex gap-1 overflow-x-auto lg:flex-col lg:overflow-visible">
-            {links.map((link) => {
-              const [linkPath, linkQuery] = link.to.split('?');
-              const active = location.pathname === linkPath &&
-                location.search === (linkQuery ? `?${linkQuery}` : '');
-              return (
-                <Link
-                  key={link.label}
-                  to={link.to}
-                  aria-current={active ? 'page' : undefined}
-                  className={`flex shrink-0 items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors ${
-                    active ? 'bg-brand-50 text-brand-700' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
-                  }`}
-                >
-                  {React.cloneElement(link.icon as React.ReactElement<{ className?: string }>, { className: 'h-4 w-4' })}
-                  {link.label}
-                </Link>
-              );
-            })}
-          </nav>
+        <aside className="hidden border-slate-200 bg-white px-4 py-7 lg:block lg:min-h-[calc(100vh-4rem)] lg:border-r">
+          <p className="px-3 pb-3 text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400">Workspace</p>
+          {navigationLinks()}
           {role === 'employer' && (
             <div className="mt-8 hidden rounded-2xl border border-brand-100 bg-brand-50/70 p-4 lg:block">
               <Building2 className="h-5 w-5 text-brand-700" />

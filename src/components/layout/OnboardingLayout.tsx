@@ -41,11 +41,11 @@ export const OnboardingLayout: React.FC<OnboardingLayoutProps> = ({
       {/* Top Header */}
       <header className="w-full bg-white/90 backdrop-blur-md border-b border-slate-200/80 py-4 px-4 sm:px-8">
         <div className="mx-auto flex max-w-4xl items-center justify-between gap-3">
-          <Link to={ROUTES.HOME} className="flex items-center gap-2.5 group">
+          <Link to={ROUTES.HOME} className="flex min-w-0 items-center gap-2.5 group">
             <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-slate-950 via-brand-700 to-accent-600 flex items-center justify-center text-white shadow-sm shadow-brand-500/20 group-hover:scale-105 transition-transform">
               <Briefcase className="w-4 h-4" />
             </div>
-            <span className="text-lg font-black text-slate-900 transition-colors group-hover:text-brand-600 sm:text-xl">
+            <span className="whitespace-nowrap text-base font-black text-slate-900 transition-colors group-hover:text-brand-600 sm:text-xl">
               First <span className="text-brand-600">Job</span> <span className="text-accent-600">Portal</span>
             </span>
           </Link>
