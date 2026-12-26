@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   Activity,
   BriefcaseBusiness,
@@ -44,6 +44,7 @@ const linksForRole = (role: UserRole): PortalLink[] => {
   const adminLinks: PortalLink[] = [
     { label: 'Overview', to: role === 'superadmin' ? ROUTES.SUPERADMIN_DASHBOARD : ROUTES.ADMIN_DASHBOARD, icon: <LayoutDashboard /> },
     { label: 'Operations console', to: ROUTES.ADMIN_CONSOLE, icon: <Settings /> },
+    { label: 'Jobs', to: `${ROUTES.ADMIN_CONSOLE}?tab=jobs`, icon: <BriefcaseBusiness /> },
   ];
   if (role === 'superadmin') {
     adminLinks.push({ label: 'Admin access', to: ROUTES.ADMIN_CONSOLE, icon: <Shield /> });
@@ -86,9 +87,9 @@ export const PortalLayout: React.FC<{
       <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-[1600px] items-center justify-between px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-600 text-white"><BriefcaseBusiness className="h-4 w-4" /></div>
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-tr from-slate-950 via-brand-700 to-accent-600 text-white"><BriefcaseBusiness className="h-4 w-4" /></div>
             <div>
-              <p className="text-base font-black leading-tight">First Job</p>
+              <p className="text-base font-black leading-tight">First Job Portal</p>
               <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">{roleTitles[role]}</p>
             </div>
           </div>
@@ -109,19 +110,21 @@ export const PortalLayout: React.FC<{
           <p className="hidden px-3 pb-3 text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400 lg:block">Workspace</p>
           <nav className="flex gap-1 overflow-x-auto lg:flex-col lg:overflow-visible">
             {links.map((link) => {
-              const active = location.pathname === link.to ||
-                (link.to === ROUTES.ADMIN_CONSOLE && location.pathname === ROUTES.ADMIN_CONSOLE);
+              const [linkPath, linkQuery] = link.to.split('?');
+              const active = location.pathname === linkPath &&
+                location.search === (linkQuery ? `?${linkQuery}` : '');
               return (
-                <NavLink
+                <Link
                   key={link.label}
                   to={link.to}
+                  aria-current={active ? 'page' : undefined}
                   className={`flex shrink-0 items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors ${
                     active ? 'bg-brand-50 text-brand-700' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
                   }`}
                 >
                   {React.cloneElement(link.icon as React.ReactElement<{ className?: string }>, { className: 'h-4 w-4' })}
                   {link.label}
-                </NavLink>
+                </Link>
               );
             })}
           </nav>

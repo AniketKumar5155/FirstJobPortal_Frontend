@@ -23,6 +23,7 @@ import EmployerJobsPage from '../pages/employer/EmployerJobsPage';
 import EmployerApplicationsPage from '../pages/employer/EmployerApplicationsPage';
 import AdminDashboardPage from '../pages/admin/AdminDashboardPage';
 import AdminConsolePage from '../pages/admin/AdminConsolePage';
+import LegalPage from '../pages/legal/LegalPage';
 
 export const AppRoutes: React.FC = () => {
   return (
@@ -30,6 +31,9 @@ export const AppRoutes: React.FC = () => {
       {/* Home Route */}
       <Route path={ROUTES.HOME} element={<HomePage />} />
       <Route path={ROUTES.PUBLIC_JOBS} element={<JobsPage publicMode />} />
+      <Route path={ROUTES.TERMS} element={<LegalPage document="terms" />} />
+      <Route path={ROUTES.REFUND_POLICY} element={<LegalPage document="refund" />} />
+      <Route path={ROUTES.PRIVACY_POLICY} element={<LegalPage document="privacy" />} />
 
       {/* Auth & Signup Step 1 & 2 */}
       <Route path={ROUTES.LOGIN} element={<LoginPage />} />

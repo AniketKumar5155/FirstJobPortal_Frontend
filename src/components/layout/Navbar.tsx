@@ -35,12 +35,12 @@ export const Navbar: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
         {/* Brand Logo */}
         <Link to={ROUTES.HOME} onClick={closeMobileMenu} className="flex shrink-0 items-center gap-2.5 sm:gap-3 group">
-          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-brand-700 via-brand-600 to-brand-500 flex items-center justify-center text-white shadow-md shadow-brand-500/20 group-hover:scale-105 transition-transform">
+          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-slate-950 via-brand-700 to-accent-600 flex items-center justify-center text-white shadow-md shadow-brand-500/20 group-hover:scale-105 transition-transform">
             <Briefcase className="w-5 h-5" />
           </div>
           <div>
             <span className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 group-hover:text-brand-600 transition-colors">
-              First <span className="text-brand-600">Job</span>
+              First <span className="text-brand-600">Job</span> <span className="text-accent-600">Portal</span>
             </span>
             <span className="hidden text-[10px] font-bold uppercase tracking-wider text-slate-400 -mt-1 lg:block">
               Careers & Talent

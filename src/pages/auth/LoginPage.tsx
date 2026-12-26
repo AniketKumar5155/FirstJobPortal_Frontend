@@ -50,7 +50,7 @@ export const LoginPage: React.FC = () => {
   return (
     <OnboardingLayout
       title="Welcome back"
-      subtitle="Sign in to continue building your First Job seeker profile."
+      subtitle="Sign in to continue building your First Job Portal seeker profile."
     >
       <form onSubmit={handleSubmit} className="space-y-5">
         {error && (
@@ -109,7 +109,7 @@ export const LoginPage: React.FC = () => {
           Sign in
         </Button>
         <p className="text-center text-sm text-slate-500">
-          New to First Job?{' '}
+          New to First Job Portal?{' '}
           <Link to={ROUTES.SIGNUP} className="font-semibold text-brand-600 hover:underline">
             Create a seeker account
           </Link>

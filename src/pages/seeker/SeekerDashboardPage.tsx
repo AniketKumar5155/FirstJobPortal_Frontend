@@ -80,7 +80,7 @@ export const SeekerDashboardPage: React.FC = () => {
             </section>
             <section className="rounded-2xl border border-slate-200 bg-white p-5">
               <div className="mb-5 flex items-center justify-between gap-3">
-                <div><h2 className="font-bold text-slate-900">Recently posted jobs</h2><p className="mt-1 text-xs text-slate-500">New opportunities on First Job</p></div>
+                <div><h2 className="font-bold text-slate-900">Recently posted jobs</h2><p className="mt-1 text-xs text-slate-500">New opportunities on First Job Portal</p></div>
                 <Link to={ROUTES.JOBS} className="text-xs font-bold text-brand-700 hover:underline">Browse jobs</Link>
               </div>
               {data.recommendedJobs.length === 0 ? <EmptyPanel title="No openings available right now" description="Check back soon for new opportunities." /> : (

@@ -11,7 +11,7 @@ export const FeaturedJobsSection: React.FC<{ jobs: JobRecord[] }> = ({ jobs }) =
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <span className="text-xs font-bold uppercase tracking-wider text-brand-600">Approved by First Job</span>
+          <span className="text-xs font-bold uppercase tracking-wider text-brand-600">Approved by First Job Portal</span>
           <h2 className="mt-1 text-3xl font-extrabold tracking-tight text-slate-900">Recently published roles</h2>
           <p className="mt-2 text-sm text-slate-500">Openings currently accepting applications from job seekers.</p>
         </div>

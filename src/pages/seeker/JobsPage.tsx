@@ -73,7 +73,7 @@ export const JobsPage: React.FC<{ publicMode?: boolean }> = ({ publicMode = fals
       <PageHeader
         eyebrow={publicMode ? 'Explore opportunities' : 'Discover your next move'}
         title="Find a job that fits"
-        description="Browse approved openings from employers on First Job."
+        description="Browse approved openings from employers on First Job Portal."
       />
       <form className="mb-6 grid gap-3 rounded-2xl border border-slate-200 bg-white p-4 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_180px_150px_auto]" onSubmit={(event) => {
         event.preventDefault();

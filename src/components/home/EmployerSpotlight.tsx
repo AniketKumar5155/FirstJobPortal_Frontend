@@ -28,7 +28,7 @@ export const EmployerSpotlight: React.FC<{ companies: HiringCompany[] }> = ({ co
             <article key={company.id} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
               <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-700"><Building2 className="h-5 w-5" /></div>
               <h3 className="mt-4 font-bold text-slate-900">{company.name}</h3>
-              <p className="mt-1 text-xs text-slate-500">{company.industry || 'Employer on First Job'}</p>
+              <p className="mt-1 text-xs text-slate-500">{company.industry || 'Employer on First Job Portal'}</p>
               {company.location && <p className="mt-3 flex items-center gap-1.5 text-xs text-slate-500"><MapPin className="h-3.5 w-3.5" />{company.location}</p>}
               <div className="mt-4 border-t border-slate-100 pt-3">
                 <span className="text-xs font-bold text-brand-700">{company.openings} open {company.openings === 1 ? 'role' : 'roles'}</span>

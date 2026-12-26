@@ -42,17 +42,17 @@ export const OnboardingLayout: React.FC<OnboardingLayoutProps> = ({
       <header className="w-full bg-white/90 backdrop-blur-md border-b border-slate-200/80 py-4 px-4 sm:px-8">
         <div className="mx-auto flex max-w-4xl items-center justify-between gap-3">
           <Link to={ROUTES.HOME} className="flex items-center gap-2.5 group">
-            <div className="w-9 h-9 rounded-xl bg-brand-600 flex items-center justify-center text-white shadow-sm shadow-brand-500/20 group-hover:scale-105 transition-transform">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-slate-950 via-brand-700 to-accent-600 flex items-center justify-center text-white shadow-sm shadow-brand-500/20 group-hover:scale-105 transition-transform">
               <Briefcase className="w-4 h-4" />
             </div>
             <span className="text-lg font-black text-slate-900 transition-colors group-hover:text-brand-600 sm:text-xl">
-              First <span className="text-brand-600">Job</span>
+              First <span className="text-brand-600">Job</span> <span className="text-accent-600">Portal</span>
             </span>
           </Link>
 
           <div className="flex min-w-0 max-w-[52%] items-center gap-2 rounded-full border border-slate-200/50 bg-slate-100/80 px-2.5 py-1.5 text-xs font-medium text-slate-500 sm:max-w-none sm:px-3">
             <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-600" />
-            <span className="truncate">{accountLabel ?? (currentStep ? 'Seeker account' : 'First Job account')}</span>
+            <span className="truncate">{accountLabel ?? (currentStep ? 'Seeker account' : 'First Job Portal account')}</span>
           </div>
         </div>
       </header>
@@ -91,7 +91,10 @@ export const OnboardingLayout: React.FC<OnboardingLayoutProps> = ({
 
         {/* Trust Badges */}
         <p className="text-center text-xs text-slate-400 mt-6">
-          By proceeding, you agree to our Terms of Service & Privacy Policy.
+          By proceeding, you agree to our{' '}
+          <Link to={ROUTES.TERMS} className="text-brand-700 hover:underline">Terms of Use</Link>
+          {' '}and{' '}
+          <Link to={ROUTES.PRIVACY_POLICY} className="text-brand-700 hover:underline">Privacy Policy</Link>.
         </p>
       </main>
     </div>

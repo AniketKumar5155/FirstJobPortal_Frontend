@@ -45,7 +45,7 @@ export const OnboardingCompletePage: React.FC = () => {
             Welcome aboard, {fullName || 'Candidate'}!
           </h1>
           <p className="text-sm text-slate-500 max-w-md mx-auto">
-            Your profile details and resume are saved. You can now continue exploring opportunities with First Job.
+            Your profile details and resume are saved. You can now continue exploring opportunities with First Job Portal.
           </p>
         </div>
 
@@ -121,7 +121,7 @@ export const OnboardingCompletePage: React.FC = () => {
               fullWidth
               rightIcon={<ArrowRight className="w-4 h-4" />}
             >
-              Back to First Job
+              Back to First Job Portal
             </Button>
           </Link>
           <Link to={ROUTES.ONBOARDING_PROFILE} className="sm:w-auto">
