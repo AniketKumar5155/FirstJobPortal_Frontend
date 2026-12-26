@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, BriefcaseBusiness, CheckCircle2, FileCheck2, Search, Users } from 'lucide-react';
+import { ArrowRight, BriefcaseBusiness, CheckCircle2, FileCheck2, Search, ShieldCheck, Users } from 'lucide-react';
 import { Button } from '../../components/common/Button';
 import { EmptyPanel, ErrorPanel, LoadingPanel, MetricCard, PageHeader, StatusBadge, formatShortDate } from '../../components/dashboard/DashboardUi';
 import { PortalLayout } from '../../components/layout/PortalLayout';
@@ -13,8 +13,23 @@ import { getErrorMessage } from '../../utils/utils.validation';
 export const SeekerDashboardPage: React.FC = () => {
   const [data, setData] = useState<SeekerDashboard | null>(null);
   const [error, setError] = useState('');
+  const [discoveryError, setDiscoveryError] = useState('');
+  const [discoveryBusy, setDiscoveryBusy] = useState(false);
   const [reload, setReload] = useState(0);
   const { profileName } = useStore();
+  const updateResumeDiscoverability = async (discoverable: boolean) => {
+    setDiscoveryError('');
+    setDiscoveryBusy(true);
+    try {
+      await seekerService.setResumeDiscoverability(discoverable);
+      setData((current) => current ? { ...current, resumeDiscoverable: discoverable } : current);
+    } catch (requestError) {
+      setDiscoveryError(getErrorMessage(requestError));
+    } finally {
+      setDiscoveryBusy(false);
+    }
+  };
+
   useEffect(() => {
     let active = true;
     seekerService.dashboard()
@@ -35,6 +50,38 @@ export const SeekerDashboardPage: React.FC = () => {
             description="Track your applications, keep your profile ready, and discover opportunities that match your next step."
             action={<Link to={ROUTES.JOBS}><Button rightIcon={<Search className="h-4 w-4" />}>Find jobs</Button></Link>}
           />
+          <section className="mb-6 rounded-2xl border border-brand-100 bg-gradient-to-r from-brand-50 via-white to-white p-5">
+            <div className="sm:flex sm:items-center sm:justify-between sm:gap-6">
+              <div className="flex items-start gap-3">
+                <div className="rounded-xl bg-brand-100 p-2.5 text-brand-700"><ShieldCheck className="h-5 w-5" /></div>
+                <div>
+                  <h2 className="font-bold text-slate-900">Resume discovery</h2>
+                  <p className="mt-1 max-w-2xl text-sm leading-6 text-slate-600">
+                    Opt in to let approved employers find your profile and download your resume. You can turn this off at any time.
+                    Turning it off stops future discovery but cannot recall copies already downloaded. Employers you have applied to can still access that application’s resume.
+                  </p>
+                  {!data.resumeUploaded && (
+                    <Link to={ROUTES.ONBOARDING} className="mt-2 inline-block text-sm font-semibold text-brand-700 hover:underline">
+                      Upload a resume to enable discovery
+                    </Link>
+                  )}
+                </div>
+              </div>
+              <label className="mt-4 flex shrink-0 cursor-pointer items-center gap-3 sm:mt-0">
+                <span className="text-sm font-semibold text-slate-700">{data.resumeDiscoverable ? 'Opted in' : 'Private'}</span>
+                <input
+                  type="checkbox"
+                  role="switch"
+                  aria-label="Allow approved employers to find and download my resume"
+                  checked={data.resumeDiscoverable}
+                  disabled={!data.resumeUploaded || discoveryBusy}
+                  onChange={(event) => void updateResumeDiscoverability(event.target.checked)}
+                  className="h-5 w-5 accent-blue-700 disabled:cursor-not-allowed"
+                />
+              </label>
+            </div>
+            {discoveryError && <p role="alert" className="mt-3 text-sm text-rose-700">{discoveryError}</p>}
+          </section>
           {error && <div role="alert" className="mb-5 rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-800">{error}</div>}
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             <MetricCard label="Applications sent" value={data.metrics.applications} helper="Across all roles" icon={<FileCheck2 className="h-5 w-5" />} />

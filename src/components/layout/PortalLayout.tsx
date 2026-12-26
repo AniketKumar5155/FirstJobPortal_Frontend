@@ -11,6 +11,7 @@ import {
   Settings,
   Shield,
   Users,
+  Sparkles,
 } from 'lucide-react';
 import { Button } from '../common/Button';
 import { useStore } from '../../store/useStore';
@@ -39,6 +40,8 @@ const linksForRole = (role: UserRole): PortalLink[] => {
       { label: 'Overview', to: ROUTES.EMPLOYER_DASHBOARD, icon: <LayoutDashboard /> },
       { label: 'Manage jobs', to: ROUTES.EMPLOYER_JOBS, icon: <BriefcaseBusiness /> },
       { label: 'Applicants', to: ROUTES.EMPLOYER_APPLICATIONS, icon: <Users /> },
+      { label: 'Candidate search', to: ROUTES.EMPLOYER_CANDIDATES, icon: <Search /> },
+      { label: 'Premium access', to: ROUTES.EMPLOYER_PREMIUM, icon: <Sparkles /> },
     ];
   }
   const adminLinks: PortalLink[] = [

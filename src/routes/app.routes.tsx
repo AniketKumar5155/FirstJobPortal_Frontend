@@ -21,9 +21,12 @@ import ApplicationsPage from '../pages/seeker/ApplicationsPage';
 import EmployerDashboardPage from '../pages/employer/EmployerDashboardPage';
 import EmployerJobsPage from '../pages/employer/EmployerJobsPage';
 import EmployerApplicationsPage from '../pages/employer/EmployerApplicationsPage';
+import EmployerCandidatesPage from '../pages/employer/EmployerCandidatesPage';
 import AdminDashboardPage from '../pages/admin/AdminDashboardPage';
 import AdminConsolePage from '../pages/admin/AdminConsolePage';
 import LegalPage from '../pages/legal/LegalPage';
+import EmployerPremiumPage from '../pages/employer/EmployerPremiumPage';
+import EmployerCandidateProfilePage from '../pages/employer/EmployerCandidateProfilePage';
 
 export const AppRoutes: React.FC = () => {
   return (
@@ -61,6 +64,9 @@ export const AppRoutes: React.FC = () => {
           <Route path={ROUTES.EMPLOYER_DASHBOARD} element={<EmployerDashboardPage />} />
           <Route path={ROUTES.EMPLOYER_JOBS} element={<EmployerJobsPage />} />
           <Route path={ROUTES.EMPLOYER_APPLICATIONS} element={<EmployerApplicationsPage />} />
+          <Route path={ROUTES.EMPLOYER_CANDIDATES} element={<EmployerCandidatesPage />} />
+          <Route path="/employer/candidates/:candidateId" element={<EmployerCandidateProfilePage />} />
+          <Route path={ROUTES.EMPLOYER_PREMIUM} element={<EmployerPremiumPage />} />
         </Route>
         <Route element={<RequireRole roles={['admin', 'superadmin']} />}>
           <Route path={ROUTES.ADMIN_DASHBOARD} element={<AdminDashboardPage role="admin" />} />

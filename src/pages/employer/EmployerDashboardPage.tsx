@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, BriefcaseBusiness, Building2, FileCheck2, Users } from 'lucide-react';
+import { ArrowRight, BriefcaseBusiness, Building2, FileCheck2, Users, Sparkles } from 'lucide-react';
 import { Button } from '../../components/common/Button';
 import { EmptyPanel, ErrorPanel, LoadingPanel, MetricCard, PageHeader, StatusBadge, formatShortDate } from '../../components/dashboard/DashboardUi';
 import { PortalLayout } from '../../components/layout/PortalLayout';
@@ -52,6 +52,10 @@ export const EmployerDashboardPage: React.FC = () => {
             <MetricCard label="Awaiting review" value={data.metrics.awaitingReview} helper="Submitted to platform admins" icon={<FileCheck2 className="h-5 w-5" />} accent="bg-amber-50 text-amber-700" />
             <MetricCard label="Applications" value={data.metrics.applications} helper={`${data.metrics.newApplications} new`} icon={<Users className="h-5 w-5" />} accent="bg-violet-50 text-violet-700" />
           </div>
+          <section className="mt-6 overflow-hidden rounded-2xl border border-blue-200 bg-gradient-to-r from-slate-950 via-blue-950 to-rose-950 p-5 text-white sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-6">
+            <div className="flex items-start gap-3"><div className="rounded-xl bg-white/10 p-2.5 text-rose-200"><Sparkles className="h-5 w-5" /></div><div><p className="text-xs font-bold uppercase tracking-[0.15em] text-blue-200">First Job Portal Premium</p><h2 className="mt-1 text-lg font-black">Find your next great hire</h2><p className="mt-1 max-w-xl text-sm text-slate-300">Unlock candidate discovery and resume access from seeker profiles shared for hiring.</p></div></div>
+            <Link to={ROUTES.EMPLOYER_PREMIUM} className="mt-4 inline-flex shrink-0 sm:mt-0"><Button variant="outline" rightIcon={<ArrowRight className="h-4 w-4" />} className="border-white/30 bg-white text-slate-950 hover:bg-blue-50">Explore Premium</Button></Link>
+          </section>
           <div className="mt-8 grid gap-6 xl:grid-cols-[1.2fr_1fr]">
             <section className="rounded-2xl border border-slate-200 bg-white p-5">
               <div className="mb-5 flex items-center justify-between"><div><h2 className="font-bold">Your jobs</h2><p className="mt-1 text-xs text-slate-500">Hiring pipeline by opening</p></div><Link className="text-xs font-bold text-brand-700 hover:underline" to={ROUTES.EMPLOYER_JOBS}>All jobs</Link></div>

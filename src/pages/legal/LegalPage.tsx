@@ -28,7 +28,7 @@ const documents: Record<'terms' | 'refund' | 'privacy', LegalDocument> = {
       {
         heading: 'Job seekers and resumes',
         paragraphs: [
-          'A resume submitted with a job application is made available to the employer handling that application so the employer can evaluate the application. Resumes are not made available to all employers merely because a job seeker has an account.',
+          'A resume submitted with a job application is made available to the employer handling that application. A job seeker may separately opt in to resume discovery, which makes their profile and resume visible to approved employer accounts. Job seekers can turn discovery off from their dashboard; employers who already received a resume may retain copies.',
           'Do not upload information you are not authorized to share. You may update or remove profile information through the available account features.',
         ],
       },
@@ -105,7 +105,7 @@ const documents: Record<'terms' | 'refund' | 'privacy', LegalDocument> = {
       {
         heading: 'Resume and application sharing',
         paragraphs: [
-          'A resume submitted with an application is shared with the employer handling that application. Having a profile on First Job Portal does not, by itself, make a resume visible to every employer. Any future candidate-discovery feature that shares resumes outside an application must be clearly explained and supported by an appropriate candidate choice before it is enabled.',
+          'A resume submitted with an application is shared with the employer handling that application. A resume is not discoverable by employers by default. A job seeker can explicitly enable resume discovery from their dashboard; only then can approved employer accounts find the profile and download its resume. The job seeker can turn discovery off at any time, which prevents new candidate-search access and downloads. This cannot retrieve copies employers already downloaded.',
         ],
       },
       {

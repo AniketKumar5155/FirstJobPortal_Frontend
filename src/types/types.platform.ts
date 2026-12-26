@@ -84,6 +84,8 @@ export interface SeekerDashboard {
   profileCompletion: number;
   profileComplete: boolean;
   nextStep: string;
+  resumeUploaded: boolean;
+  resumeDiscoverable: boolean;
   metrics: {
     applications: number;
     inReview: number;
@@ -92,6 +94,22 @@ export interface SeekerDashboard {
   };
   recentApplications: ApplicationRecord[];
   recommendedJobs: JobRecord[];
+}
+
+export interface CandidateSearchRecord {
+  seekerId: number;
+  fullName: string;
+  highestQualification: string;
+  institutionName: string;
+  academicScore: number | null;
+  scoreType: string | null;
+  hasWorkExperience: boolean;
+  experienceCompany: string | null;
+  experienceTitle: string | null;
+}
+
+export interface CandidateProfileRecord extends CandidateSearchRecord {
+  responsibilities: string | null;
 }
 
 export interface EmployerCompany {

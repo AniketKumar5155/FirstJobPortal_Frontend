@@ -61,5 +61,6 @@ export interface OnboardingStatusResponse {
     responsibilities: string;
   } | null;
   resumeUploaded: boolean;
+  resumeDiscoverable: boolean;
   nextStep: OnboardingNextStep;
 }

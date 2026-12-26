@@ -6,6 +6,8 @@ import type {
   AdminUsersResponse,
   ApplicationRecord,
   AuditRecord,
+  CandidateSearchRecord,
+  CandidateProfileRecord,
   CompanyRecord,
   EmployerDashboard,
   EmployerJobsResponse,
@@ -28,6 +30,18 @@ const queryString = (params: object): string => {
   }
   const query = search.toString();
   return query ? `?${query}` : '';
+};
+
+const downloadFile = async (endpoint: string, filename: string): Promise<void> => {
+  const blob = await apiClient.getBlob(endpoint);
+  const fileUrl = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = fileUrl;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(fileUrl), 1000);
 };
 
 export const jobsService = {
@@ -55,9 +69,22 @@ export const seekerService = {
   withdraw(applicationId: number): Promise<ApiMessageResponse> {
     return apiClient.post(`/seeker/applications/${applicationId}/withdraw`);
   },
+  setResumeDiscoverability(discoverable: boolean): Promise<ApiMessageResponse> {
+    return apiClient.patch('/seeker/resume-discovery', { discoverable });
+  },
 };
 
 export const employerService = {
+  premiumStatus(): Promise<{ active: boolean; status: string; currentPeriodEnd: string | null }> {
+    return apiClient.get('/employer/premium');
+  },
+  async startPremiumCheckout(): Promise<void> {
+    const result = await apiClient.post<{ checkoutUrl: string }>('/employer/premium/checkout', {});
+    window.location.assign(result.checkoutUrl);
+  },
+  confirmPremiumCheckout(sessionId: string): Promise<{ active: boolean; status: string; currentPeriodEnd: string | null }> {
+    return apiClient.get(`/employer/premium/confirm${queryString({ session_id: sessionId })}`);
+  },
   dashboard(): Promise<EmployerDashboard> {
     return apiClient.get('/employer/dashboard');
   },
@@ -73,16 +100,17 @@ export const employerService = {
   saveCompanyProfile(input: CompanyProfileInput): Promise<ApiMessageResponse> {
     return apiClient.put('/employer/company', input);
   },
-  async downloadApplicantResume(applicationId: number): Promise<void> {
-    const blob = await apiClient.getBlob(`/employer/applications/${applicationId}/resume`);
-    const fileUrl = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = fileUrl;
-    link.download = `applicant-${applicationId}-resume.pdf`;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    window.setTimeout(() => URL.revokeObjectURL(fileUrl), 1000);
+  downloadApplicantResume(applicationId: number): Promise<void> {
+    return downloadFile(`/employer/applications/${applicationId}/resume`, `applicant-${applicationId}-resume.pdf`);
+  },
+  candidates(search = '', page = 1): Promise<Paginated<CandidateSearchRecord>> {
+    return apiClient.get(`/employer/candidates${queryString({ search, page })}`);
+  },
+  candidateProfile(seekerId: number): Promise<CandidateProfileRecord> {
+    return apiClient.get(`/employer/candidates/${seekerId}`);
+  },
+  downloadCandidateResume(seekerId: number): Promise<void> {
+    return downloadFile(`/employer/candidates/${seekerId}/resume`, `candidate-${seekerId}-resume.pdf`);
   },
   closeJob(jobId: number): Promise<ApiMessageResponse> {
     return apiClient.post(`/employer/jobs/${jobId}/close`);
