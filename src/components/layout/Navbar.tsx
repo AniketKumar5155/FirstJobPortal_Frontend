@@ -56,9 +56,6 @@ export const Navbar: React.FC = () => {
           <Link to={`${ROUTES.HOME}#companies`} className="hover:text-brand-600 transition-colors">
             Companies
           </Link>
-          <Link to={`${ROUTES.SIGNUP}?role=employer`} className="hover:text-brand-600 transition-colors">
-            For employers
-          </Link>
         </nav>
 
         {/* Action Buttons */}
@@ -125,9 +122,6 @@ export const Navbar: React.FC = () => {
             </Link>
             <Link to={`${ROUTES.HOME}#companies`} onClick={closeMobileMenu} className="rounded-lg px-3 py-2.5 hover:bg-slate-50">
               Companies
-            </Link>
-            <Link to={`${ROUTES.SIGNUP}?role=employer`} onClick={closeMobileMenu} className="rounded-lg px-3 py-2.5 hover:bg-slate-50">
-              For employers
             </Link>
           </nav>
           <div className="mt-3 grid grid-cols-2 gap-2 border-t border-slate-100 pt-3">

@@ -10,7 +10,7 @@ export interface HiringCompany {
 }
 
 export const EmployerSpotlight: React.FC<{ companies: HiringCompany[] }> = ({ companies }) => (
-  <section id="companies" className="border-t border-slate-200/80 bg-slate-50 py-20">
+  <section id="companies" className="scroll-mt-24 border-t border-slate-200/80 bg-slate-50 py-20">
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div className="mx-auto mb-10 max-w-2xl text-center">
         <span className="text-xs font-bold uppercase tracking-wider text-brand-600">Verified employers</span>
