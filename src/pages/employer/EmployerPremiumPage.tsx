@@ -9,6 +9,7 @@ import { employerService } from '../../services/platform.service';
 import { getErrorMessage } from '../../utils/utils.validation';
 
 type PremiumStatus = { active: boolean; status: string; currentPeriodEnd: string | null };
+type PremiumPlan = { id: 'monthly' | 'yearly'; title: string; cadence: string; priceLabel: string; available: boolean };
 
 const perks = [
   { icon: <CircleUserRound className="h-5 w-5" />, title: 'Candidate profiles in one place', body: 'Explore searchable profiles shared by job seekers who have enabled resume discovery.' },
@@ -23,11 +24,15 @@ export const EmployerPremiumPage: React.FC = () => {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
+  const [plans, setPlans] = useState<PremiumPlan[]>([]);
 
   const refresh = async () => {
     setLoading(true);
     setError('');
-    try { setStatus(await employerService.premiumStatus()); }
+      try {
+        const [nextStatus, nextPlans] = await Promise.all([employerService.premiumStatus(), employerService.premiumPlans()]);
+        setStatus(nextStatus); setPlans(nextPlans);
+      }
     catch (requestError) { setError(getErrorMessage(requestError)); }
     finally { setLoading(false); }
   };
@@ -40,11 +45,13 @@ export const EmployerPremiumPage: React.FC = () => {
     const load = async () => {
       setLoading(true);
       try {
-        const result = sessionId
-          ? await employerService.confirmPremiumCheckout(sessionId)
-          : await employerService.premiumStatus();
+        const [result, nextPlans] = await Promise.all([
+          sessionId ? employerService.confirmPremiumCheckout(sessionId) : employerService.premiumStatus(),
+          employerService.premiumPlans(),
+        ]);
         if (active) {
           setStatus(result);
+          setPlans(nextPlans);
           if (sessionId && result.active) setNotice('Welcome to Premium. Candidate discovery is now unlocked for your company.');
           if (sessionId) setSearchParams({}, { replace: true });
         }
@@ -55,10 +62,10 @@ export const EmployerPremiumPage: React.FC = () => {
     return () => { active = false; };
   }, []);
 
-  const startCheckout = async () => {
+  const startCheckout = async (plan: 'monthly' | 'yearly') => {
     setBusy(true);
     setError('');
-    try { await employerService.startPremiumCheckout(); }
+    try { await employerService.startPremiumCheckout(plan); }
     catch (requestError) { setError(getErrorMessage(requestError)); setBusy(false); }
   };
 
@@ -78,7 +85,7 @@ export const EmployerPremiumPage: React.FC = () => {
               {loading ? <span className="text-sm text-slate-300">Checking your plan…</span> : status?.active ? (
                 <span className="inline-flex items-center gap-2 rounded-xl bg-emerald-400/15 px-4 py-3 text-sm font-bold text-emerald-200"><BadgeCheck className="h-5 w-5" /> Premium is active</span>
               ) : (
-                <Button onClick={() => void startCheckout()} isLoading={busy} rightIcon={<ArrowRight className="h-4 w-4" />} className="bg-white text-slate-950 hover:bg-blue-50">Get Premium</Button>
+                <a href="#premium-plans" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-white px-4 py-2 text-sm font-bold text-slate-950 transition hover:bg-blue-50">Compare plans <ArrowRight className="h-4 w-4" /></a>
               )}
               <Link to={ROUTES.EMPLOYER_CANDIDATES} className="inline-flex min-h-11 items-center rounded-xl border border-white/20 px-4 text-sm font-semibold text-white transition hover:bg-white/10">Explore candidate search</Link>
             </div>
@@ -96,6 +103,22 @@ export const EmployerPremiumPage: React.FC = () => {
         {error && <div className="mt-5"><ErrorPanel message={error} onRetry={() => void refresh()} /></div>}
         {notice && <p role="status" className="mt-5 rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-900">{notice}</p>}
         {loading && <div className="mt-5"><LoadingPanel label="Loading your Premium status…" /></div>}
+
+        {!loading && !status?.active && <section id="premium-plans" className="mt-8 scroll-mt-24" aria-labelledby="premium-plans-heading">
+          <div className="mb-4"><p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-700">Choose your access</p><h2 id="premium-plans-heading" className="mt-2 text-2xl font-black tracking-tight text-slate-950">Premium plans for your hiring pace</h2><p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">Each plan unlocks candidate discovery and resume access for profiles that candidates have chosen to share.</p></div>
+          <div className="space-y-4">
+            {(['monthly', 'yearly'] as const).map((planId) => {
+              const plan = plans.find((item) => item.id === planId);
+              const isYearly = planId === 'yearly';
+              return <article key={planId} className={`relative grid gap-6 overflow-hidden rounded-3xl border bg-white p-5 shadow-sm sm:p-7 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_auto] lg:items-center ${isYearly ? 'border-brand-200 ring-1 ring-brand-100' : 'border-slate-200'}`}>
+                <div className={`absolute inset-y-0 left-0 w-1.5 ${isYearly ? 'bg-gradient-to-b from-brand-600 to-rose-500' : 'bg-slate-300'}`} />
+                <div className="pl-2"><div className="flex flex-wrap items-center gap-2"><h3 className="text-xl font-black text-slate-950">{plan?.title ?? (isYearly ? 'Yearly' : 'Monthly')} plan</h3>{isYearly && <span className="rounded-full bg-brand-50 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wide text-brand-700">Best for ongoing hiring</span>}</div><p className="mt-2 text-sm text-slate-600">{plan?.cadence ?? (isYearly ? 'Billed annually' : 'Billed monthly')}</p><p className="mt-4 text-2xl font-black tracking-tight text-slate-950">{plan?.priceLabel ?? 'Price shown securely at checkout'}</p><p className="mt-1 text-xs text-slate-500">Final billing amount and renewal terms are confirmed securely by Stripe.</p></div>
+                <ul className="grid gap-3 text-sm text-slate-700 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">{['Search candidate profiles shared for discovery', 'View education and experience details', 'Access shared resumes from candidate profiles', 'Candidate-controlled sharing and privacy'].map((benefit) => <li key={benefit} className="flex items-start gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600"/><span>{benefit}</span></li>)}</ul>
+                <div className="flex flex-col gap-2 lg:min-w-44"><Button onClick={() => void startCheckout(planId)} isLoading={busy} disabled={!plan?.available} rightIcon={<ArrowRight className="h-4 w-4" />} className={isYearly ? 'bg-brand-600 text-white hover:bg-brand-700' : ''}>{plan?.available ? `Choose ${planId}` : 'Checkout coming soon'}</Button>{!plan?.available && <p className="max-w-48 text-center text-xs leading-5 text-slate-500">This plan is awaiting Stripe test configuration. You can explore the plan details here.</p>}</div>
+              </article>;
+            })}
+          </div>
+        </section>}
 
         <section className="mt-10">
           <div className="mb-5"><p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-700">A smarter hiring workflow</p><h2 className="mt-2 text-2xl font-black tracking-tight text-slate-950">Everything you need to find a strong match</h2></div>

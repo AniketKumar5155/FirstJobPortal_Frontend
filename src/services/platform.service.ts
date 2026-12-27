@@ -2,7 +2,9 @@ import { apiClient } from './api.client';
 import type { ApiMessageResponse } from '../types/types.common';
 import type {
   AdminDashboard,
+  AdminCompanyDetails,
   AdminJobsResponse,
+  AdminUserDetails,
   AdminUsersResponse,
   ApplicationRecord,
   AuditRecord,
@@ -78,8 +80,11 @@ export const employerService = {
   premiumStatus(): Promise<{ active: boolean; status: string; currentPeriodEnd: string | null }> {
     return apiClient.get('/employer/premium');
   },
-  async startPremiumCheckout(): Promise<void> {
-    const result = await apiClient.post<{ checkoutUrl: string }>('/employer/premium/checkout', {});
+  premiumPlans(): Promise<Array<{ id: 'monthly' | 'yearly'; title: string; cadence: string; priceLabel: string; available: boolean }>> {
+    return apiClient.get('/employer/premium/plans');
+  },
+  async startPremiumCheckout(plan: 'monthly' | 'yearly'): Promise<void> {
+    const result = await apiClient.post<{ checkoutUrl: string }>('/employer/premium/checkout', { plan });
     window.location.assign(result.checkoutUrl);
   },
   confirmPremiumCheckout(sessionId: string): Promise<{ active: boolean; status: string; currentPeriodEnd: string | null }> {
@@ -131,15 +136,30 @@ export const adminService = {
   dashboard(): Promise<AdminDashboard> {
     return apiClient.get('/admin/dashboard');
   },
-  users(params: { role?: UserRole; search?: string; status?: 'active' | 'inactive'; page?: number } = {}): Promise<AdminUsersResponse> {
+    users(params: { role?: UserRole; search?: string; status?: 'active' | 'inactive' | 'deleted'; page?: number } = {}): Promise<AdminUsersResponse> {
     return apiClient.get(`/admin/users${queryString(params)}`);
   },
   setUserActive(userId: number, isActive: boolean): Promise<ApiMessageResponse> {
     return apiClient.patch(`/admin/users/${userId}/status`, { isActive });
   },
-  companies(params: { status?: CompanyStatus; search?: string } = {}): Promise<CompanyRecord[]> {
+    userDetails(userId: number): Promise<AdminUserDetails> {
+      return apiClient.get(`/admin/users/${userId}`);
+    },
+    downloadUserResume(userId: number): Promise<void> {
+      return downloadFile(`/admin/users/${userId}/resume`, `candidate-${userId}-resume.pdf`);
+    },
+    manageUser(userId: number, action: 'activate' | 'deactivate' | 'soft-delete' | 'restore'): Promise<ApiMessageResponse> {
+      return apiClient.patch(`/admin/users/${userId}/lifecycle`, { action });
+    },
+    companies(params: { status?: CompanyStatus; lifecycle?: 'active' | 'inactive' | 'deleted'; search?: string } = {}): Promise<CompanyRecord[]> {
     return apiClient.get(`/admin/companies${queryString(params)}`);
   },
+    companyDetails(companyId: number): Promise<AdminCompanyDetails> {
+      return apiClient.get(`/admin/companies/${companyId}`);
+    },
+    manageCompany(companyId: number, action: 'activate' | 'deactivate' | 'soft-delete' | 'restore'): Promise<ApiMessageResponse> {
+      return apiClient.patch(`/admin/companies/${companyId}/lifecycle`, { action });
+    },
   reviewCompany(companyId: number, status: 'approved' | 'rejected', reviewNote?: string): Promise<ApiMessageResponse> {
     return apiClient.patch(`/admin/companies/${companyId}/review`, { status, reviewNote });
   },

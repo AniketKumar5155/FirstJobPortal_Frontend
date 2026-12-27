@@ -157,10 +157,13 @@ export interface CompanyRecord {
   description: string | null;
   location: string | null;
   status: CompanyStatus;
+  isActive: boolean;
+  deletedAt: string | null;
   reviewNote: string | null;
   createdAt: string;
+  updatedAt: string;
   ownerName: string | null;
-  ownerEmail: string;
+  ownerEmail: string | null;
 }
 
 export interface AdminUserRecord {
@@ -170,8 +173,67 @@ export interface AdminUserRecord {
   role: UserRole;
   isVerified: boolean;
   isActive: boolean;
+  deletedAt: string | null;
   companyName: string | null;
   createdAt: string;
+}
+
+export interface AdminUserDetails extends AdminUserRecord {
+  phone: string | null;
+  updatedAt: string;
+  lastActiveAt: string | null;
+  seekerProfile: null | {
+    highestQualification: string | null;
+    institutionName: string | null;
+    academicScore: number | null;
+    scoreType: string | null;
+    hasWorkExperience: boolean | null;
+    resumeAvailable: boolean;
+    resumeDiscoverable: boolean;
+    resumeConsentAt: string | null;
+    createdAt: string;
+    updatedAt: string;
+  };
+  workExperience: null | {
+    companyName: string;
+    jobTitle: string;
+    stipend: number | null;
+    responsibilities: string;
+    createdAt: string;
+    updatedAt: string;
+  };
+  companyMemberships: Array<{
+    companyId: number;
+    companyName: string;
+    membershipRole: string;
+    companyStatus: CompanyStatus;
+    companyActive: boolean;
+    companyDeletedAt: string | null;
+  }>;
+  applications: Array<{
+    id: number;
+    jobTitle: string;
+    companyName: string;
+    status: ApplicationStatus;
+    coverLetter: string | null;
+    appliedAt: string;
+    updatedAt: string;
+  }>;
+}
+
+export interface AdminCompanyDetails {
+  company: CompanyRecord;
+  members: Array<{
+    userId: number;
+    fullName: string | null;
+    email: string;
+    role: UserRole;
+    membershipRole: string;
+    isActive: boolean;
+    joinedAt: string;
+  }>;
+  jobs: JobRecord[];
+  premium: null | { status: string; currentPeriodEnd: string | null };
 }
 
 export interface AuditRecord {
