@@ -1,6 +1,6 @@
-# First Job
+# First Job Portal
 
-React + TypeScript frontend for First Job's job seeker, employer, admin, and superadmin workspaces.
+React + TypeScript frontend for First Job Portal's job seeker, employer, admin, and superadmin workspaces.
 
 ## 🚀 Getting Started
 
@@ -23,16 +23,11 @@ npm run preview
 
 ## Backend and database
 
-Start the API from `Naukri_Backend` with `npm run dev`. Configure the backend environment with the MySQL connection (`DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME=first_job`), `JWT_SECRET`, `OTP_SECRET`, and SMTP settings (`SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM`). Use unique, private secrets in the local environment; do not commit them.
+Copy `Naukri_Backend/.env.example` to the backend's local `.env` and provide private database, JWT, OTP, and SMTP values. Copy this repo's `.env.example` to `.env` if the API is not served from the same origin. Never add either local `.env` file to a source archive.
 
-Run these backend SQL migrations in order against MySQL:
+Start the API from `Naukri_Backend` with `npm run dev`. Run its ordered, tracked migrations once with `npm run db:migrate` before the first start. The database migration runner records completed files in `schema_migrations`.
 
-1. `src/database_log/users.sql`
-2. `src/database_log/onboarding.sql`
-3. `src/database_log/platform.sql`
-4. `src/database_log/auth_sessions.sql`
-
-They create authentication, seeker profile, company, job, application, audit-log, and refresh-session tables. Access and refresh tokens are stored in HttpOnly cookies; refresh tokens are rotated and their hashes are persisted in the database. Set `FRONTEND_ORIGIN` to the exact frontend origin when using a separate frontend/API origin.
+For production, set `FRONTEND_ORIGIN` and `CORS_ORIGINS` to exact allowed origins and configure private S3 resume storage as documented in the backend's `PREMIUM_SETUP.md`.
 
 ### Roles and setup
 

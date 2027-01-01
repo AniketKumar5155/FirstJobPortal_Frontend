@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { KeyRound, ArrowRight, RotateCw, CheckCircle2 } from 'lucide-react';
 import { OnboardingLayout } from '../../components/layout/OnboardingLayout';
 import { InputField } from '../../components/common/InputField';
@@ -92,11 +92,12 @@ export const OtpPage: React.FC = () => {
       accountLabel="Account verification"
       showProgress={false}
       title="Verify your email address"
-      subtitle={`We sent a 6-digit verification code to ${maskEmail(email)}. Please enter it below to proceed.`}
+      subtitle={`If ${maskEmail(email)} can be registered, a 6-digit verification code is available by email. Enter it below to continue.`}
       showBack
       onBack={() => navigate(ROUTES.SIGNUP)}
     >
       <form onSubmit={handleVerifyOtp} className="space-y-6">
+        <p className="text-sm text-slate-600">Already have an account? <Link to={ROUTES.LOGIN} className="font-bold text-brand-700 hover:underline">Sign in</Link>.</p>
         {storeError && (
           <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium">
             {storeError}
