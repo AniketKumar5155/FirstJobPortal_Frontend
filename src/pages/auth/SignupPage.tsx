@@ -11,6 +11,7 @@ import { authService } from '../../services/auth.service';
 import { extractZodErrors, getErrorMessage } from '../../utils/utils.validation';
 import type { SignupInput } from '../../types/types.auth';
 import { EMPLOYER_ROLE, SEEKER_ROLE } from '../../types/constant.types';
+import { TurnstileWidget } from '../../components/auth/TurnstileWidget';
 
 export const SignupPage: React.FC = () => {
   const navigate = useNavigate();
@@ -24,6 +25,10 @@ export const SignupPage: React.FC = () => {
   });
   const [showPassword, setShowPassword] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [turnstileToken, setTurnstileToken] = useState('');
+  const [captchaError, setCaptchaError] = useState('');
+  const [captchaVersion, setCaptchaVersion] = useState(0);
+  const siteKey = import.meta.env.VITE_TURNSTILE_SITE_KEY?.trim() ?? '';
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -45,15 +50,23 @@ export const SignupPage: React.FC = () => {
       setErrors(extractZodErrors(result.error));
       return;
     }
+    if (siteKey && !turnstileToken) {
+      setCaptchaError('Complete the bot verification before continuing.');
+      return;
+    }
 
     try {
       setIsLoading(true);
-      await authService.signup(result.data);
+      await authService.signup(result.data, turnstileToken || undefined);
       setEmail(result.data.email);
       // Move to Step 2: OTP verification page
       navigate(ROUTES.OTP);
     } catch (err) {
       setError(getErrorMessage(err));
+      if (siteKey) {
+        setTurnstileToken('');
+        setCaptchaVersion((version) => version + 1);
+      }
     } finally {
       setIsLoading(false);
     }
@@ -128,6 +141,15 @@ export const SignupPage: React.FC = () => {
           autoComplete="email"
         />
 
+        {siteKey ? (
+          <div className="space-y-1">
+            <TurnstileWidget key={captchaVersion} siteKey={siteKey} onToken={setTurnstileToken} onError={setCaptchaError} />
+            {captchaError && <p role="alert" className="text-xs font-medium text-rose-700">{captchaError}</p>}
+          </div>
+        ) : (
+          <p className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-5 text-amber-900">{import.meta.env.PROD ? 'Signup verification is not configured yet. The site administrator must add the Turnstile keys before public signup can be used.' : 'The bot challenge is off in local development. Add a Turnstile site key to preview the public signup check.'}</p>
+        )}
+
         <InputField
           label="Password"
           type={showPassword ? 'text' : 'password'}
@@ -158,6 +180,7 @@ export const SignupPage: React.FC = () => {
             size="lg"
             fullWidth
             isLoading={isLoading}
+            disabled={import.meta.env.PROD && !siteKey}
             rightIcon={<ArrowRight className="w-4 h-4" />}
           >
             Continue to Verification

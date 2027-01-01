@@ -3,8 +3,8 @@ import type { SignupInput, LoginInput, VerifyOtpInput, ResendOtpInput, AuthResul
 import type { ApiMessageResponse } from '../types/types.common';
 
 export const authService = {
-  async signup(data: SignupInput): Promise<ApiMessageResponse> {
-    return apiClient.post<ApiMessageResponse>('/auth/signup', data, false);
+  async signup(data: SignupInput, turnstileToken?: string): Promise<ApiMessageResponse> {
+    return apiClient.post<ApiMessageResponse>('/auth/signup', { ...data, turnstileToken }, false);
   },
 
   async login(data: LoginInput): Promise<AuthResult> {
